@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Thảo (Thỏ)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .web-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.brighten {
+            animation: brighten 3s ease-in-out forwards;
+        }
+
+        @keyframes brighten {
+            0% {
+                background: #000;
+            }
+            100% {
+                background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4a90e2 100%);
+            }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0) translateY(100px);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: scale(1) translateY(20px);
+        }
+
+        .question-box {
+            text-align: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+        }
+
+        .question-box.hide {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .question-text {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .btn-yes {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        .btn-yes.moving {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .btn-no {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(168, 237, 234, 0.5);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(168, 237, 234, 0.7);
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ffe4f1;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5),
+                             0 0 30px rgba(255, 255, 255, 0.3);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.8),
+                             0 0 40px rgba(255, 255, 255, 0.5),
+                             0 0 50px rgba(255, 192, 203, 0.5);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bunny {
+            position: absolute;
+            font-size: 3rem;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .flower-bouquet {
+            position: absolute;
+            font-size: 5rem;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: floatUp 3s ease-out forwards;
+            z-index: 20;
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -100px;
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5) rotate(-10deg);
+            }
+            50% {
+                opacity: 1;
+            }
+            70% {
+                bottom: 45%;
+                transform: translateX(-50%) scale(1.2) rotate(5deg);
+            }
+            100% {
+                bottom: 40%;
+                opacity: 1;
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .flower-decoration {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .branch {
+            width: 6px;
+            height: 0;
+            background: linear-gradient(to top, #2d5016, #4a7c2c, #5fa33c);
+            border-radius: 3px;
+            position: relative;
+            animation: growBranch 1.5s ease-out forwards;
+            transform-origin: bottom center;
+        }
+
+        .branch-image {
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: fadeInImage 1s ease-out 1.5s forwards;
+        }
+
+        .branch:nth-child(1) {
+            animation: growBranch 1.5s ease-out forwards, swayLeft 2s ease-in-out 1.5s infinite;
+            transform: rotate(-25deg);
+        }
+
+        .branch:nth-child(2) {
+            animation: growBranch 1.5s ease-out 0.1s forwards, swayRight 2.2s ease-in-out 1.6s infinite;
+            transform: rotate(-12deg);
+        }
+
+        .branch:nth-child(3) {
+            animation: growBranch 1.5s ease-out 0.2s forwards, swayCenter 2s ease-in-out 1.7s infinite;
+            transform: rotate(0deg);
+        }
+
+        .branch:nth-child(4) {
+            animation: growBranch 1.5s ease-out 0.1s forwards, swayLeft 2.3s ease-in-out 1.6s infinite;
+            transform: rotate(12deg);
+        }
+
+        .branch:nth-child(5) {
+            animation: growBranch 1.5s ease-out forwards, swayRight 2.1s ease-in-out 1.5s infinite;
+            transform: rotate(25deg);
+        }
+
+        @keyframes growBranch {
+            50% {
+                height: 0;
+            }
+            100% {
+                height: 250px;
+            }
+        }
+
+        @keyframes fadeInImage {
+            50% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0);
+            }
+            60% {
+                transform: translateX(-50%) scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        @keyframes swayLeft {
+            0%, 100% {
+                transform: rotate(var(--rotation)) translateX(0);
+            }
+            50% {
+                transform: rotate(var(--rotation)) translateX(-8px);
+            }
+        }
+
+        @keyframes swayRight {
+            0%, 100% {
+                transform: rotate(var(--rotation)) translateX(0);
+            }
+            50% {
+                transform: rotate(var(--rotation)) translateX(8px);
+            }
+        }
+
+        @keyframes swayCenter {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-3deg);
+            }
+            75% {
+                transform: rotate(3deg);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="web-container">
+        <div class="question-box" id="questionBox">
+            <h2 class="question-text">M có ưa t không :))</h2>
+            <div class="button-container">
+                <button class="btn-yes" id="btnYes">Không</button>
+                <button class="btn-no" id="btnNo">Có</button>
+            </div>
+        </div>
+        
+        <div class="container" id="greeting">
+            <h1>20/10 VUI VẺ VÀ HẠNH PHÚC ĐỒ THỦN LÒ :> </h1>
+            <p class="subtitle">From NTH to NTT</p>
+        </div>
+
+        <!-- Audio Element -->
+        <audio id="backgroundMusic" preload="auto" loop>
+            <source src="2010.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        const questionBox = document.getElementById('questionBox');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const greeting = document.getElementById('greeting');
+        const music = document.getElementById('backgroundMusic');
+        const webContainer = document.querySelector('.web-container');
+        let bunnyInterval = null;
+        let btnYesScale = 1; // Kích thước ban đầu của nút "Có"
+
+        // Xử lý khi bấm nút "Không" - dẫn đến web chúc mừng
+        btnNo.addEventListener('click', function() {
+            console.log('Bấm nút Không!');
+            
+            // Phát nhạc
+            music.play().catch(function(error) {
+                console.log('Không thể phát nhạc:', error);
+            });
+            
+            showGreeting();
+        });
+
+        // Hàm hiển thị lời chúc
+        function showGreeting() {
+            // Ẩn câu hỏi
+            questionBox.classList.add('hide');
+            
+            setTimeout(() => {
+                questionBox.classList.add('hidden');
+            }, 300);
+
+            // Hiện lời chúc
+            setTimeout(() => {
+                greeting.classList.add('show');
+            }, 500);
+
+            // Bắt đầu animation nền
+            document.body.classList.add('brighten');
+
+            // Tạo bó hoa bay lên
+            setTimeout(() => {
+                createFlowerBouquet();
+            }, 800);
+
+            // Bắt đầu tạo thỏ sau khi hiện lời chúc
+            setTimeout(() => {
+                bunnyInterval = setInterval(createBunny, 600);
+            }, 1000);
+        }
+
+        // Xử lý khi hover vào nút "Có" - nút sẽ chạy đi
+        btnYes.addEventListener('mouseenter', function() {
+            moveYesButton();
+        });
+
+        // Xử lý khi click vào nút "Có" (phòng trường hợp bấm được)
+        btnYes.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveYesButton();
+        });
+
+        // Hàm di chuyển nút "Có" - di chuyển khoảng cách ngẫu nhiên nhỏ
+        function moveYesButton() {
+            if (!btnYes.classList.contains('moving')) {
+                btnYes.classList.add('moving');
+                // Lấy vị trí ban đầu
+                const rect = btnYes.getBoundingClientRect();
+                const containerRect = webContainer.getBoundingClientRect();
+                btnYes.style.left = (rect.left - containerRect.left) + 'px';
+                btnYes.style.top = (rect.top - containerRect.top) + 'px';
+            }
+            
+            // Giảm kích thước nút mỗi lần di chuyển (15% mỗi lần)
+            btnYesScale *= 0.85;
+            
+            // Nếu quá nhỏ thì biến mất
+            if (btnYesScale < 0.1) {
+                btnYes.style.opacity = '0';
+                btnYes.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    btnYes.style.display = 'none';
+                }, 300);
+                return;
+            }
+            
+            btnYes.style.transform = `scale(${btnYesScale})`;
+            
+            const containerRect = webContainer.getBoundingClientRect();
+            const btnWidth = btnYes.offsetWidth * btnYesScale;
+            const btnHeight = btnYes.offsetHeight * btnYesScale;
+            
+            // Lấy vị trí hiện tại
+            const currentX = parseInt(btnYes.style.left) || 0;
+            const currentY = parseInt(btnYes.style.top) || 0;
+            
+            // Di chuyển ngẫu nhiên khoảng cách nhỏ (50-150px)
+            const moveDistance = 80 + Math.random() * 100;
+            const angle = Math.random() * 2 * Math.PI;
+            
+            let newX = currentX + Math.cos(angle) * moveDistance;
+            let newY = currentY + Math.sin(angle) * moveDistance;
+            
+            // Giới hạn trong container với margin
+            const margin = 20;
+            newX = Math.max(margin, Math.min(newX, containerRect.width - btnWidth - margin));
+            newY = Math.max(margin, Math.min(newY, containerRect.height - btnHeight - margin));
+            
+            btnYes.style.left = newX + 'px';
+            btnYes.style.top = newY + 'px';
+        }
+
+        // Tạo 5 cành xanh lá
+     function createFlowerBouquet() {
+    const decoration = document.createElement('div');
+    decoration.classList.add('flower-decoration');
+
+    const imageFiles = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg'];
+
+    // Tạo 5 cành
+    for (let i = 0; i < 5; i++) {
+        const branch = document.createElement('div');
+        branch.classList.add('branch');
+
+        // Set rotation cho mỗi cành
+        const rotations = [-25, -12, 0, 12, 25];
+        branch.style.setProperty('--rotation', rotations[i] + 'deg');
+
+        // Thêm ảnh lên đầu cành
+        const img = document.createElement('img');
+        img.classList.add('branch-image');
+        img.src = imageFiles[i]; // ✅ gán trực tiếp đường dẫn
+
+        branch.appendChild(img);
+        decoration.appendChild(branch);
+    }
+
+    document.body.appendChild(decoration);
+}
+        // Tạo thỏ rơi
+        function createBunny() {
+            const bunny = document.createElement('div');
+            bunny.classList.add('bunny');
+            bunny.innerHTML = ['🐰', '🐇', '🐰', '🐇', '🐰'][Math.floor(Math.random() * 5)];
+            bunny.style.left = Math.random() * 100 + 'vw';
+            bunny.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            bunny.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(bunny);
+
+            setTimeout(() => {
+                bunny.remove();
+            }, 10000);
+        }
+    </script>
+</body>
+</html>
